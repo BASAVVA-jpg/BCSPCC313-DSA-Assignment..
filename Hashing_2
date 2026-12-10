@@ -1,3 +1,4 @@
+Problem 2: Hashing Using Quadratic Probing
 Problem Statement:
 Write a C program to implement a hash table using quadratic probing to resolve collisions and display the resulting hash table.
 

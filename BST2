@@ -1,0 +1,59 @@
+Problem Statement:
+Write a C program to create a Binary Search Tree and search for a given element. Display whether the element is found or not.
+
+CODE:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* insert(struct Node *root, int value) {
+    if (root == NULL) {
+        root = malloc(sizeof(struct Node));
+        root->data = value;
+        root->left = root->right = NULL;
+    }
+    else if (value < root->data)
+        root->left = insert(root->left, value);
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+int search(struct Node *root, int key) {
+    if (root == NULL)
+        return 0;
+
+    if (root->data == key)
+        return 1;
+
+    if (key < root->data)
+        return search(root->left, key);
+
+    return search(root->right, key);
+}
+
+int main() {
+    struct Node *root = NULL;
+
+    int a[] = {40, 20, 60, 10, 30, 50, 70};
+
+    for (int i = 0; i < 7; i++)
+        root = insert(root, a[i]);
+
+    int key = 50;
+
+    if (search(root, key))
+        printf("%d found in BST", key);
+    else
+        printf("%d not found in BST", key);
+
+    return 0;
+}
+
+OUTPUT:

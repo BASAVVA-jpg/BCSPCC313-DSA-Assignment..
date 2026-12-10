@@ -1,5 +1,4 @@
 Problem 1: Create and Merge Two Leftist Heaps
-
 Problem Statement:
 Write a C program to create two leftist heaps and merge them into a single leftist heap. Display the resulting heap using preorder traversal.
 

@@ -1,5 +1,4 @@
 Problem 2: Insert and Delete Minimum in a Leftist Heap
-
 Problem Statement:
 Write a C program to insert elements into a leftist heap and delete the minimum element. Display the heap before and after deletion.
 

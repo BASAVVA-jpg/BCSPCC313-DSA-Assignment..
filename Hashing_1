@@ -1,0 +1,49 @@
+Problem Statement:
+Write a C program to implement a hash table using linear probing collision resolution. Insert the given keys and display the hash table.
+
+CODE:
+
+#include <stdio.h>
+
+#define SIZE 10
+
+int hashTable[SIZE];
+
+void insert(int key) {
+    int index = key % SIZE;
+    int start = index;
+
+    while (hashTable[index] != -1) {
+        index = (index + 1) % SIZE;
+
+        if (index == start) {
+            printf("Hash table is full\n");
+            return;
+        }
+    }
+
+    hashTable[index] = key;
+}
+
+void display() {
+    printf("Hash Table:\n");
+
+    for (int i = 0; i < SIZE; i++)
+        printf("%d -> %d\n", i, hashTable[i]);
+}
+
+int main() {
+    int keys[] = {23, 43, 13, 27};
+
+    for (int i = 0; i < SIZE; i++)
+        hashTable[i] = -1;
+
+    for (int i = 0; i < 4; i++)
+        insert(keys[i]);
+
+    display();
+
+    return 0;
+}
+
+OUTPUT:

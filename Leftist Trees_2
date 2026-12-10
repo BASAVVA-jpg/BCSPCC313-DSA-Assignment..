@@ -92,3 +92,6 @@ int main() {
 }
 
 OUTPUT:
+Heap before deletion: 5 10 30 20 15
+Deleted minimum: 5
+Heap after deletion: 10 30 15 20

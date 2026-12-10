@@ -1,0 +1,66 @@
+Problem Statement:
+Write a C program to create a threaded binary tree and perform inorder traversal without using recursion or a stack.
+
+
+code:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+    int lbit, rbit;
+};
+
+struct Node *create(int data) {
+    struct Node *temp = malloc(sizeof(struct Node));
+
+    temp->data = data;
+    temp->left = temp->right = NULL;
+    temp->lbit = temp->rbit = 0;
+
+    return temp;
+}
+
+void inorder(struct Node *root) {
+    struct Node *ptr = root;
+
+    while (ptr->left != NULL)
+        ptr = ptr->left;
+
+    while (ptr != NULL) {
+        printf("%d ", ptr->data);
+
+        if (ptr->rbit == 0)
+            ptr = ptr->right;
+        else {
+            ptr = ptr->right;
+
+            while (ptr != NULL && ptr->lbit == 1)
+                ptr = ptr->left;
+        }
+    }
+}
+
+int main() {
+    struct Node *root = create(20);
+
+    root->left = create(10);
+    root->right = create(30);
+    root->left->right = create(15);
+
+    root->left->lbit = 0;
+    root->left->rbit = 0;
+
+
+    printf("Inorder traversal: ");
+    inorder(root);
+
+    return 0;
+}
+
+
+
+OUTPUT:
+Inorder traversal: 10 15

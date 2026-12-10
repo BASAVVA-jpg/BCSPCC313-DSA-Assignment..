@@ -1,0 +1,38 @@
+Problem Statement:
+Write a C program to represent a graph using an adjacency matrix and perform Depth First Search (DFS) traversal recursively.
+
+CODE:
+
+#include <stdio.h>
+
+#define MAX 10
+
+int graph[MAX][MAX];
+int visited[MAX];
+
+void DFS(int v, int n) {
+    visited[v] = 1;
+    printf("%d ", v);
+
+    for (int i = 0; i < n; i++) {
+        if (graph[v][i] && !visited[i]) {
+            DFS(i, n);
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+
+    graph[0][1] = graph[1][0] = 1;
+    graph[0][2] = graph[2][0] = 1;
+    graph[1][3] = graph[3][1] = 1;
+    graph[2][4] = graph[4][2] = 1;
+
+    printf("DFS Traversal: ");
+    DFS(0, n);
+
+    return 0;
+}
+
+OUTPUT:

@@ -3,7 +3,7 @@ Problem Statement:
 Write a C program to create a threaded binary tree and perform inorder traversal without using recursion or a stack.
 
 
-code:
+CODE:
 
 #include <stdio.h>
 #include <stdlib.h>

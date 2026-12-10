@@ -1,0 +1,49 @@
+Problem Statement:
+Write a C program to create a binary tree and count the total number of nodes using threaded-tree node flags.
+
+
+CODE:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+    int lbit, rbit;
+};
+
+struct Node* create(int data) {
+    struct Node *newNode =
+        (struct Node*)malloc(sizeof(struct Node));
+
+    newNode->data = data;
+    newNode->left = newNode->right = NULL;
+    newNode->lbit = newNode->rbit = 0;
+
+    return newNode;
+}
+
+int count(struct Node *root) {
+    if (root == NULL)
+        return 0;
+
+    return 1 +
+        (root->lbit ? count(root->left) : 0) +
+        (root->rbit ? count(root->right) : 0);
+}
+
+int main() {
+    struct Node *root = create(10);
+
+    root->left = create(20);
+    root->right = create(30);
+    root->left->lbit = 1;
+    root->right->rbit = 0;
+
+    printf("Total nodes: %d", count(root));
+
+    return 0;
+}
+
+OUTPUT:

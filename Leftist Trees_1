@@ -1,0 +1,76 @@
+Problem 1: Create and Merge Two Leftist Heaps
+
+Problem Statement:
+Write a C program to create two leftist heaps and merge them into a single leftist heap. Display the resulting heap using preorder traversal.
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data, npl;
+    struct Node *left, *right;
+};
+
+struct Node* create(int value) {
+    struct Node *temp = malloc(sizeof(struct Node));
+
+    temp->data = value;
+    temp->npl = 0;
+    temp->left = temp->right = NULL;
+
+    return temp;
+}
+
+int npl(struct Node *p) {
+    return p == NULL ? -1 : p->npl;
+}
+
+struct Node* merge(struct Node *h1, struct Node *h2) {
+    if (h1 == NULL) return h2;
+    if (h2 == NULL) return h1;
+
+    if (h1->data > h2->data) {
+        struct Node *temp = h1;
+        h1 = h2;
+        h2 = temp;
+    }
+
+    h1->right = merge(h1->right, h2);
+
+    if (npl(h1->left) < npl(h1->right)) {
+        struct Node *temp = h1->left;
+        h1->left = h1->right;
+        h1->right = temp;
+    }
+
+    h1->npl = npl(h1->right) + 1;
+
+    return h1;
+}
+
+void preorder(struct Node *root) {
+    if (root != NULL) {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+int main() {
+    struct Node *h1 = create(10);
+    h1 = merge(h1, create(20));
+
+    struct Node *h2 = create(5);
+    h2 = merge(h2, create(15));
+
+    struct Node *h = merge(h1, h2);
+
+    printf("Merged Leftist Heap: ");
+    preorder(h);
+
+    return 0;
+}
+
+OUTPUT:

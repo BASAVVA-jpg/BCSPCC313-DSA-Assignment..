@@ -3,7 +3,7 @@ Problem Statement:
 Write a C program to create two leftist heaps and merge them into a single leftist heap. Display the resulting heap using preorder traversal.
 
 
-
+CODE:
 #include <stdio.h>
 #include <stdlib.h>
 

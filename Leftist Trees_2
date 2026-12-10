@@ -1,0 +1,95 @@
+Problem 2: Insert and Delete Minimum in a Leftist Heap
+
+Problem Statement:
+Write a C program to insert elements into a leftist heap and delete the minimum element. Display the heap before and after deletion.
+
+
+CODE:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data, npl;
+    struct Node *left, *right;
+};
+
+int npl(struct Node *p) {
+    return p == NULL ? -1 : p->npl;
+}
+
+struct Node* merge(struct Node *h1, struct Node *h2) {
+    if (!h1) return h2;
+    if (!h2) return h1;
+
+    if (h1->data > h2->data) {
+        struct Node *t = h1;
+        h1 = h2;
+        h2 = t;
+    }
+
+    h1->right = merge(h1->right, h2);
+
+    if (npl(h1->left) < npl(h1->right)) {
+        struct Node *t = h1->left;
+        h1->left = h1->right;
+        h1->right = t;
+    }
+
+    h1->npl = npl(h1->right) + 1;
+
+    return h1;
+}
+
+struct Node* insert(struct Node *h, int value) {
+    struct Node *temp = malloc(sizeof(struct Node));
+
+    temp->data = value;
+    temp->npl = 0;
+    temp->left = temp->right = NULL;
+
+    return merge(h, temp);
+}
+
+struct Node* deleteMin(struct Node *h) {
+    if (h == NULL)
+        return NULL;
+
+    struct Node *temp = merge(h->left, h->right);
+
+    printf("Deleted minimum: %d\n", h->data);
+
+    free(h);
+
+    return temp;
+}
+
+void preorder(struct Node *h) {
+    if (h != NULL) {
+        printf("%d ", h->data);
+        preorder(h->left);
+        preorder(h->right);
+    }
+}
+
+int main() {
+    struct Node *heap = NULL;
+
+    heap = insert(heap, 30);
+    heap = insert(heap, 10);
+    heap = insert(heap, 20);
+    heap = insert(heap, 5);
+    heap = insert(heap, 15);
+
+    printf("Heap before deletion: ");
+    preorder(heap);
+
+    heap = deleteMin(heap);
+
+    printf("Heap after deletion: ");
+    preorder(heap);
+
+    return 0;
+}
+
+OUTPUT:

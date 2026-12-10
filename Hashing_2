@@ -1,0 +1,46 @@
+Problem Statement:
+Write a C program to implement a hash table using quadratic probing to resolve collisions and display the resulting hash table.
+
+CODE:
+#include <stdio.h>
+
+#define SIZE 11
+
+int table[SIZE];
+
+void insert(int key) {
+    int h = key % SIZE;
+    int i = 0;
+
+    while (i < SIZE) {
+        int index = (h + i * i) % SIZE;
+
+        if (table[index] == -1) {
+            table[index] = key;
+            return;
+        }
+
+        i++;
+    }
+
+    printf("Cannot insert %d\n", key);
+}
+
+int main() {
+    int keys[] = {22, 33, 44, 55};
+
+    for (int i = 0; i < SIZE; i++)
+        table[i] = -1;
+
+    for (int i = 0; i < 4; i++)
+        insert(keys[i]);
+
+    printf("Hash Table:\n");
+
+    for (int i = 0; i < SIZE; i++)
+        printf("%d -> %d\n", i, table[i]);
+
+    return 0;
+}
+
+OUTPUT:
